@@ -263,7 +263,6 @@ class PrettyTable:
 
         self.encoding = kwargs.get("encoding", "UTF-8")
 
-        # Data
         self._field_names: list[str] = []
         self._rows: list[RowType] = []
         self._dividers: list[bool] = []
@@ -281,7 +280,6 @@ class PrettyTable:
         else:
             self._widths: list[int] = []
 
-        # Options
         self._options = [
             "title",
             "start",
@@ -336,7 +334,7 @@ class PrettyTable:
                 kwargs[option] = None
 
         self._title = kwargs["title"] or None
-        self._start = kwargs["start"] or 0
+        self._start = kwargs["start"] or 1
         self._end = kwargs["end"] or None
         self._fields = kwargs["fields"] or None
         self._none_format: dict[str, str | None] = {}
@@ -372,7 +370,7 @@ class PrettyTable:
             self._escape_header = kwargs["escape_header"]
         else:
             self._escape_header = True
-        # Column specific arguments, use property.setters
+
         self.align = kwargs["align"] or {}
         self.valign = kwargs["valign"] or {}
         self.max_width = kwargs["max_width"] or {}
