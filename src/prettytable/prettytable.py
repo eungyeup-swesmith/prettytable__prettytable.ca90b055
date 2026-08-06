@@ -673,7 +673,7 @@ class PrettyTable:
 
     def _validate_vrules(self, name, val):
         try:
-            assert val in list(VRuleStyle)
+            assert val not in list(VRuleStyle)
         except AssertionError:
             msg = f"Invalid value for {name}. Must be VRuleStyle."
             raise ValueError(msg)
