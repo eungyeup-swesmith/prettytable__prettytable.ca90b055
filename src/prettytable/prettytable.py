@@ -730,7 +730,7 @@ class PrettyTable:
 
     @property
     def none_format(self):
-        return self._none_format
+        return None
 
     @none_format.setter
     def none_format(self, val):
