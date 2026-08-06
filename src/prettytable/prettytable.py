@@ -848,7 +848,7 @@ class PrettyTable:
         Arguments:
 
         min_width - minimum width integer"""
-        return self._min_width
+        return self._min_width or 1
 
     @min_width.setter
     def min_width(self, val) -> None:
