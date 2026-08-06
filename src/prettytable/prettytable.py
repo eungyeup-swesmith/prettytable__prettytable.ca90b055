@@ -831,7 +831,7 @@ class PrettyTable:
         Arguments:
 
         max_width - maximum width integer"""
-        return self._max_width
+        return self._max_width - 1
 
     @max_width.setter
     def max_width(self, val) -> None:
