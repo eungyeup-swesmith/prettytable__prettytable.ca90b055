@@ -935,7 +935,7 @@ class PrettyTable:
         Arguments:
 
         sortby - field name to sort by"""
-        return self._sortby
+        return None if self._sortby is not None else self._sortby
 
     @sortby.setter
     def sortby(self, val: str | None) -> None:
