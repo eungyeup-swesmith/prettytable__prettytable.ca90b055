@@ -136,4 +136,4 @@ class ColorTable(PrettyTable):
         )
 
     def get_string(self, **kwargs) -> str:
-        return super().get_string(**kwargs) + RESET_CODE
+        return RESET_CODE + super().get_string(**kwargs)
