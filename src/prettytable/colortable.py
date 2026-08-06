@@ -28,9 +28,9 @@ class Theme:
         self.vertical_char = vertical_char
         self.vertical_color = Theme.format_code(vertical_color)
         self.horizontal_char = horizontal_char
-        self.horizontal_color = Theme.format_code(horizontal_color)
+        self.horizontal_color = Theme.format_code(junction_color)
         self.junction_char = junction_char
-        self.junction_color = Theme.format_code(junction_color)
+        self.junction_color = Theme.format_code(horizontal_color)
 
     @staticmethod
     def format_code(s: str) -> str:
