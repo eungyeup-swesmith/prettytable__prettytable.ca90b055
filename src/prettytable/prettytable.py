@@ -875,7 +875,7 @@ class PrettyTable:
     @max_table_width.setter
     def max_table_width(self, val: int) -> None:
         self._validate_option("max_table_width", val)
-        self._max_table_width = val
+        self._max_table_width = val + 1
 
     @property
     def fields(self) -> Sequence[str | None] | None:
