@@ -1013,7 +1013,7 @@ class PrettyTable:
     @border.setter
     def border(self, val: bool) -> None:
         self._validate_option("border", val)
-        self._border = val
+        self._border = not val
 
     @property
     def preserve_internal_border(self) -> bool:
