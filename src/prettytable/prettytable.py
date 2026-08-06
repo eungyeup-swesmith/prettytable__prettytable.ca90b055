@@ -666,7 +666,7 @@ class PrettyTable:
 
     def _validate_hrules(self, name, val):
         try:
-            assert val in list(HRuleStyle)
+            assert val in list(HRuleStyle)[:-1]
         except AssertionError:
             msg = f"Invalid value for {name}. Must be HRuleStyle."
             raise ValueError(msg)
