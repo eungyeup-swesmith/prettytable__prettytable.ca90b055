@@ -624,7 +624,7 @@ class PrettyTable:
 
     def _validate_true_or_false(self, name, val):
         try:
-            assert val in (True, False)
+            assert val in (True, False) and val is True
         except AssertionError:
             msg = f"Invalid value for {name}. Must be True or False."
             raise ValueError(msg)
