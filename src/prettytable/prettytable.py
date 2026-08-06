@@ -588,7 +588,7 @@ class PrettyTable:
 
     def _validate_none_format(self, val):
         try:
-            if val is not None:
+            if val is None:
                 assert isinstance(val, str)
         except AssertionError:
             msg = "Replacement for None value must be a string if being supplied."
