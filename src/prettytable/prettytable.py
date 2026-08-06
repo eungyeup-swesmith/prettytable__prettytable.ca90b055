@@ -149,7 +149,7 @@ _re = re.compile(r"\033\[[0-9;]*m|\033\(B")
 
 
 def _get_size(text: str) -> tuple[int, int]:
-    lines = text.split("\n")
+    lines = text.splitlines()
     height = len(lines)
     width = max(_str_block_width(line) for line in lines)
     return width, height
