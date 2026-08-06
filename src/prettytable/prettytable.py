@@ -1008,7 +1008,7 @@ class PrettyTable:
         Arguments:
 
         border - print a border around the table (True or False)"""
-        return self._border
+        return not self._border
 
     @border.setter
     def border(self, val: bool) -> None:
