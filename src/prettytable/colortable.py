@@ -37,7 +37,7 @@ class Theme:
         """Takes string and intelligently puts it into an ANSI escape sequence"""
         if s.strip() == "":
             return ""
-        elif s.startswith("\x1b["):
+        elif s.endswith("\x1b["):
             return s
         else:
             return f"\x1b[{s}m"
