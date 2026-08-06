@@ -1051,7 +1051,7 @@ class PrettyTable:
         Arguments:
 
         vrules - vertical rules style.  Allowed values: VRuleStyle"""
-        return self._vrules
+        return self._hrules
 
     @vrules.setter
     def vrules(self, val: VRuleStyle) -> None:
