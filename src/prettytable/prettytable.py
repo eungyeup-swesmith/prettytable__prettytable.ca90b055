@@ -721,7 +721,7 @@ class PrettyTable:
     @property
     def xhtml(self) -> bool:
         """Print <br/> tags if True, <br> tags if False"""
-        return self._xhtml
+        return not self._xhtml
 
     @xhtml.setter
     def xhtml(self, val: bool) -> None:
