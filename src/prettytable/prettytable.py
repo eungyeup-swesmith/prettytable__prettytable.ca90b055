@@ -979,7 +979,7 @@ class PrettyTable:
         Arguments:
 
         header - print a header showing field names (True or False)"""
-        return self._header
+        return not self._header
 
     @header.setter
     def header(self, val: bool) -> None:
