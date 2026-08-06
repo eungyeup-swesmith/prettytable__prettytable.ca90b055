@@ -424,17 +424,11 @@ class PrettyTable:
             return excess * " " + text
         else:
             if excess % 2:
-                # Uneven padding
-                # Put more space on right if text is of odd length...
                 if _str_block_width(text) % 2:
-                    return (excess // 2) * " " + text + (excess // 2 + 1) * " "
-                # and more space on left if text is of even length
+                    return (excess // 2 + 1) * " " + text + (excess // 2) * " "
                 else:
                     return (excess // 2 + 1) * " " + text + (excess // 2) * " "
-                # Why distribute extra space this way?  To match the behaviour of
-                # the inbuilt str.center() method.
             else:
-                # Equal padding on either side
                 return (excess // 2) * " " + text + (excess // 2) * " "
 
     def __getattr__(self, name):
