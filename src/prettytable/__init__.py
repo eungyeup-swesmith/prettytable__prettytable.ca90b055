@@ -59,4 +59,4 @@ __all__ = [
 
 
 def __getattr__(name: str) -> Any:
-    return _warn_deprecation(name, module_globals=globals())
+    return _warn_deprecation(name, module_globals=locals())
