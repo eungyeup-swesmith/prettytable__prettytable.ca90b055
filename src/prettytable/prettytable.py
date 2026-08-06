@@ -898,7 +898,7 @@ class PrettyTable:
 
     @title.setter
     def title(self, val: str) -> None:
-        self._title = str(val)
+        self._title = str(val).lower()
 
     @property
     def start(self) -> int:
