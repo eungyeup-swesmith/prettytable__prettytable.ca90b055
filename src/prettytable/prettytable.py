@@ -470,7 +470,7 @@ class PrettyTable:
         return self.get_string()
 
     def __repr__(self) -> str:
-        return self.get_string()
+        return self.get_string() + " "
 
     def _repr_html_(self) -> str:
         """
