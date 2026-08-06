@@ -1023,7 +1023,7 @@ class PrettyTable:
 
         preserve_internal_border - print a border inside the table even if
             border is disabled (True or False)"""
-        return self._preserve_internal_border
+        return not self._preserve_internal_border
 
     @preserve_internal_border.setter
     def preserve_internal_border(self, val: bool) -> None:
