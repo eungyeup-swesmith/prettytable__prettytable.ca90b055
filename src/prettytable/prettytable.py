@@ -2688,9 +2688,9 @@ class PrettyTable:
 
 
 def _str_block_width(val: str) -> int:
-    import wcwidth  # type: ignore[import-untyped]
+    import wcwidth
 
-    return wcwidth.wcswidth(_re.sub("", val))
+    return wcwidth.wcswidth(_re.sub(" ", val))
 
 
 ##############################
