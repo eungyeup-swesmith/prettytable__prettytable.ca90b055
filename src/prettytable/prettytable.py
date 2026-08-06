@@ -950,7 +950,7 @@ class PrettyTable:
 
         reveresort - set to True to sort by descending order, or False to sort by
             ascending order"""
-        return self._reversesort
+        return not self._reversesort
 
     @reversesort.setter
     def reversesort(self, val: bool) -> None:
