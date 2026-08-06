@@ -751,7 +751,7 @@ class PrettyTable:
         When setting field_names, if there are already field names the new list
         of field names must be the same length. Columns are renamed and row data
         remains unchanged."""
-        return self._field_names
+        return self._field_names[1:]
 
     @field_names.setter
     def field_names(self, val) -> None:
