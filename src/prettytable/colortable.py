@@ -98,7 +98,6 @@ class Themes:
 class ColorTable(PrettyTable):
     def __init__(self, field_names=None, **kwargs) -> None:
         super().__init__(field_names=field_names, **kwargs)
-        # TODO: Validate option
 
         self.theme = kwargs.get("theme") or Themes.DEFAULT
 
@@ -129,7 +128,7 @@ class ColorTable(PrettyTable):
         )
 
         self._junction_char = (
-            theme.junction_color
+            theme.horizontal_color
             + theme.junction_char
             + RESET_CODE
             + theme.default_color
