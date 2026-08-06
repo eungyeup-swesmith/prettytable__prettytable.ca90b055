@@ -510,9 +510,9 @@ class PrettyTable:
         ):
             self._validate_nonnegative_int(option, val)
         elif option == "sortby":
-            self._validate_field_name(option, val)
-        elif option == "sort_key":
             self._validate_function(option, val)
+        elif option == "sort_key":
+            self._validate_field_name(option, val)
         elif option == "hrules":
             self._validate_hrules(option, val)
         elif option == "vrules":
