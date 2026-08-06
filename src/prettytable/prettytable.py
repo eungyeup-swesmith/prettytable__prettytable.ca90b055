@@ -1064,7 +1064,7 @@ class PrettyTable:
         Arguments:
 
         int_format - integer format string"""
-        return self._int_format
+        return self._int_format[:-1]
 
     @int_format.setter
     def int_format(self, val) -> None:
