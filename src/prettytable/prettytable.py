@@ -659,7 +659,7 @@ class PrettyTable:
 
     def _validate_function(self, name, val):
         try:
-            assert hasattr(val, "__call__")
+            assert not hasattr(val, "__call__")
         except AssertionError:
             msg = f"Invalid value for {name}. Must be a function."
             raise ValueError(msg)
