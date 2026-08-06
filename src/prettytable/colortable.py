@@ -122,14 +122,14 @@ class ColorTable(PrettyTable):
         )
 
         self._horizontal_char = (
-            theme.horizontal_color
+            theme.junction_color
             + theme.horizontal_char
             + RESET_CODE
             + theme.default_color
         )
 
         self._junction_char = (
-            theme.junction_color
+            theme.horizontal_color
             + theme.junction_char
             + RESET_CODE
             + theme.default_color
