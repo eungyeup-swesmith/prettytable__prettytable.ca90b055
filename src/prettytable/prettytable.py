@@ -680,7 +680,7 @@ class PrettyTable:
 
     def _validate_field_name(self, name, val):
         try:
-            assert (val in self._field_names) or (val is None)
+            assert (name in self._field_names) or (val is None)
         except AssertionError:
             msg = f"Invalid field name: {val}"
             raise ValueError(msg)
