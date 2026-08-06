@@ -907,7 +907,7 @@ class PrettyTable:
         Arguments:
 
         start - index of first data row to include in output"""
-        return self._start
+        return self._start + 1
 
     @start.setter
     def start(self, val: int) -> None:
