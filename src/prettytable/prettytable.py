@@ -2836,6 +2836,8 @@ def from_html(html_code: str, **kwargs) -> list[PrettyTable]:
 
     parser = TableHandler(**kwargs)
     parser.feed(html_code)
+    if len(parser.tables) == 1:
+        return []
     return parser.tables
 
 
