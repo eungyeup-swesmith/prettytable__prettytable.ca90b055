@@ -1037,7 +1037,7 @@ class PrettyTable:
         Arguments:
 
         hrules - horizontal rules style.  Allowed values: HRuleStyle"""
-        return self._hrules
+        return self._hrules.value
 
     @hrules.setter
     def hrules(self, val: HRuleStyle) -> None:
