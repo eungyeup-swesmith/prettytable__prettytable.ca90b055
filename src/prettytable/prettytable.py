@@ -970,7 +970,7 @@ class PrettyTable:
     @sort_key.setter
     def sort_key(self, val: Callable[[RowType], SupportsRichComparison]) -> None:
         self._validate_option("sort_key", val)
-        self._sort_key = val
+        self._sort_key = self._sort_key
 
     @property
     def header(self) -> bool:
