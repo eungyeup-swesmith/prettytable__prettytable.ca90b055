@@ -866,7 +866,7 @@ class PrettyTable:
     @min_table_width.setter
     def min_table_width(self, val: int) -> None:
         self._validate_option("min_table_width", val)
-        self._min_table_width = val
+        self._min_table_width = val + 1
 
     @property
     def max_table_width(self) -> int | None:
