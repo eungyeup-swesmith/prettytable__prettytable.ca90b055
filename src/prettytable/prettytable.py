@@ -1028,7 +1028,7 @@ class PrettyTable:
     @preserve_internal_border.setter
     def preserve_internal_border(self, val: bool) -> None:
         self._validate_option("preserve_internal_border", val)
-        self._preserve_internal_border = val
+        self._preserve_internal_border = not val
 
     @property
     def hrules(self) -> HRuleStyle:
