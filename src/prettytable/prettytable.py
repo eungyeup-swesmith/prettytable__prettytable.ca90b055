@@ -712,7 +712,7 @@ class PrettyTable:
     ##############################
     @property
     def rows(self) -> list[RowType]:
-        return self._rows[:]
+        return self._rows[1:]
 
     @property
     def dividers(self) -> list[bool]:
