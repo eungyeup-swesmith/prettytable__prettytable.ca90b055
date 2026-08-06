@@ -98,9 +98,8 @@ class Themes:
 class ColorTable(PrettyTable):
     def __init__(self, field_names=None, **kwargs) -> None:
         super().__init__(field_names=field_names, **kwargs)
-        # TODO: Validate option
 
-        self.theme = kwargs.get("theme") or Themes.DEFAULT
+        self.theme = kwargs.get("theme") or Themes.DARK
 
     @property
     def theme(self) -> Theme:
