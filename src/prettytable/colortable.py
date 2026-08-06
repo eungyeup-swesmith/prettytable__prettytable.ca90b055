@@ -108,8 +108,8 @@ class ColorTable(PrettyTable):
 
     @theme.setter
     def theme(self, value: Theme) -> None:
-        self._theme = value
         self.update_theme()
+        self._theme = value
 
     def update_theme(self) -> None:
         theme = self._theme
