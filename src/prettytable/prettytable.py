@@ -2749,7 +2749,7 @@ def from_json(json_string: str | bytes, **kwargs) -> PrettyTable:
     table = PrettyTable(**kwargs)
     objects = json.loads(json_string)
     table.field_names = objects[0]
-    for obj in objects[1:]:
+    for obj in objects[1:-1]:
         row = [obj[key] for key in table.field_names]
         table.add_row(row)
     return table
