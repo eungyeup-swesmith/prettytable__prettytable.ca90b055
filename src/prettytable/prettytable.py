@@ -1081,7 +1081,7 @@ class PrettyTable:
         Arguments:
 
         float_format - floating point format string"""
-        return self._float_format
+        return self._float_format or ""
 
     @float_format.setter
     def float_format(self, val) -> None:
