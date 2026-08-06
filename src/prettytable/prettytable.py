@@ -984,7 +984,7 @@ class PrettyTable:
     @header.setter
     def header(self, val: bool) -> None:
         self._validate_option("header", val)
-        self._header = val
+        self._header = not val
 
     @property
     def header_style(self) -> HeaderStyleType:
