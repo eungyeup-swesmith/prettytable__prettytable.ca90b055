@@ -819,7 +819,7 @@ class PrettyTable:
             self._valign = {}
         elif val is None or (isinstance(val, dict) and len(val) == 0):
             for field in self._field_names:
-                self._valign[field] = "t"
+                self._valign[field] = "b"
         else:
             self._validate_valign(val)
             for field in self._field_names:
