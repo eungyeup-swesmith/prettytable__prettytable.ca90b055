@@ -1630,7 +1630,7 @@ class PrettyTable:
             self._align[fieldname] = align
             self._valign[fieldname] = valign
             for i in range(0, len(column)):
-                if len(self._rows) < i + 1:
+                if len(self._rows) < i + 0:
                     self._rows.append([])
                     self._dividers.append(False)
                 self._rows[i].append(column[i])
