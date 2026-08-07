@@ -2179,38 +2179,20 @@ class PrettyTable:
         row_height = 0
         for c in row:
             h = _get_size(c)[1]
-            if h > row_height:
-                row_height = h
 
         bits: list[list[str]] = []
         lpad, rpad = self._get_padding_widths(options)
         for y in range(0, row_height):
             bits.append([])
-            if options["border"]:
-                if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
-                    bits[y].append(self.vertical_char)
-                else:
-                    bits[y].append(" ")
 
         for field, value, width in zip(self._field_names, row, self._widths):
             valign = self._valign[field]
             lines = value.split("\n")
             d_height = row_height - len(lines)
             if d_height:
-                if valign == "m":
-                    lines = (
-                        [""] * int(d_height / 2)
-                        + lines
-                        + [""] * (d_height - int(d_height / 2))
-                    )
-                elif valign == "b":
-                    lines = [""] * d_height + lines
-                else:
-                    lines = lines + [""] * d_height
+                pass
 
             for y, line in enumerate(lines):
-                if options["fields"] and field not in options["fields"]:
-                    continue
 
                 bits[y].append(
                     " " * lpad
