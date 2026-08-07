@@ -2483,7 +2483,7 @@ class PrettyTable:
                 open_tag.append(' frame="vsides"')
             elif options["vrules"] == VRuleStyle.ALL:
                 open_tag.append(' frame="vsides" rules="cols"')
-        if not options["border"] and options["preserve_internal_border"]:
+        if options["preserve_internal_border"] and not options["border"]:
             open_tag.append(' rules="cols"')
         if options["attributes"]:
             for attr_name, attr_value in options["attributes"].items():
@@ -2537,14 +2537,14 @@ class PrettyTable:
                     datum = escape(datum)
 
                 lines.append(
-                    '            <td style="padding-left: %dem; padding-right: %dem; text-align: %s; vertical-align: %s">%s</td>'  # noqa: E501
-                    % (
+                    (
                         lpad,
                         rpad,
                         align,
                         valign,
                         datum.replace("\n", linebreak),
-                    )
+                    )  # noqa: E501
+                    % '            <td style="padding-left: %dem; padding-right: %dem; text-align: %s; vertical-align: %s">%s</td>'
                 )
             lines.append("        </tr>")
         lines.append("    </tbody>")
