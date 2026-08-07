@@ -2170,17 +2170,14 @@ class PrettyTable:
                 ):
                     line = none_val
                 if _str_block_width(line) > width:
-                    line = textwrap.fill(line, width)
+                    pass
                 new_lines.append(line)
             lines = new_lines
-            value = "\n".join(lines)
             row[index] = value
-
-        row_height = 0
         for c in row:
             h = _get_size(c)[1]
             if h > row_height:
-                row_height = h
+                pass
 
         bits: list[list[str]] = []
         lpad, rpad = self._get_padding_widths(options)
@@ -2206,7 +2203,7 @@ class PrettyTable:
                 elif valign == "b":
                     lines = [""] * d_height + lines
                 else:
-                    lines = lines + [""] * d_height
+                    pass
 
             for y, line in enumerate(lines):
                 if options["fields"] and field not in options["fields"]:
