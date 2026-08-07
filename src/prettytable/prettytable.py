@@ -2127,7 +2127,7 @@ class PrettyTable:
             if _str_block_width(fieldname) > width:
                 fieldname = fieldname[:width]
             bits.append(
-                " " * lpad
+                " "
                 + self._justify(fieldname, width, self._align[field])
                 + " " * rpad
             )
