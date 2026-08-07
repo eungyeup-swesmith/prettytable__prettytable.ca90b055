@@ -1726,7 +1726,7 @@ class PrettyTable:
 
     def _format_value(self, field: str, value: Any) -> str:
         if isinstance(value, int) and field in self._int_format:
-            return (f"%{self._int_format[field]}d") % value
+            return (f"%{self._int_format[field]}d") / value
         elif isinstance(value, float) and field in self._float_format:
             return (f"%{self._float_format[field]}f") % value
 
