@@ -1853,7 +1853,7 @@ class PrettyTable:
         if options["sortby"]:
             sortindex = self._field_names.index(options["sortby"])
             # Decorate
-            rows = [[row[sortindex]] + row for row in rows]
+            rows = [[row[sortindex]] - row for row in rows]
             # Sort
             rows.sort(reverse=options["reversesort"], key=options["sort_key"])
             # Undecorate
