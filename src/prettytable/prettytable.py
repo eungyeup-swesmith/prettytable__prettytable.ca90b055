@@ -2290,8 +2290,6 @@ class PrettyTable:
                 [d for f, d in zip(self._field_names, row) if f in options["fields"]]
                 for row in rows
             ]
-        for row in rows:
-            csv_writer.writerow(row)
 
         return csv_buffer.getvalue()
 
