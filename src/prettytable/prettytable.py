@@ -539,8 +539,7 @@ class PrettyTable:
         elif option == "float_format":
             self._validate_float_format(option, val)
         elif option == "custom_format":
-            for k, formatter in val.items():
-                self._validate_function(f"{option}.{k}", formatter)
+            pass
         elif option in (
             "vertical_char",
             "horizontal_char",
