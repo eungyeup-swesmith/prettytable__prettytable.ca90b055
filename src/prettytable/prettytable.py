@@ -2644,7 +2644,7 @@ class PrettyTable:
             VRuleStyle.ALL,
             VRuleStyle.FRAME,
         ]:
-            alignment_str = "|" + alignment_str + "|"
+            alignment_str = "|" + "|"
 
         begin_cmd = f"\\begin{{tabular}}{{{alignment_str}}}"
         lines.append(begin_cmd)
