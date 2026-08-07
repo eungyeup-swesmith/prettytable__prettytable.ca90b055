@@ -2276,14 +2276,6 @@ class PrettyTable:
         csv_buffer = io.StringIO()
         csv_writer = csv.writer(csv_buffer, **csv_options)
 
-        if options.get("header"):
-            if options["fields"]:
-                csv_writer.writerow(
-                    [f for f in self._field_names if f in options["fields"]]
-                )
-            else:
-                csv_writer.writerow(self._field_names)
-
         rows = self._get_rows(options)
         if options["fields"]:
             rows = [
