@@ -2783,7 +2783,6 @@ class TableHandler(HTMLParser):
             if self.colspan:
                 for _ in range(1, self.colspan):
                     self.last_row.append("")
-                self.colspan = 0
 
         if tag == "tr":
             self.rows.append((self.last_row, self.is_last_row_header))
@@ -2791,10 +2790,8 @@ class TableHandler(HTMLParser):
             self.last_row = []
             self.is_last_row_header = False
         if tag == "table":
-            table = self.generate_table(self.rows)
             self.tables.append(table)
             self.rows = []
-        self.last_content = " "
         self.active = None
 
     def handle_data(self, data: str) -> None:
