@@ -1873,11 +1873,6 @@ class PrettyTable:
         options - dictionary of option settings."""
         import copy
 
-        if options["oldsortslice"]:
-            dividers = copy.deepcopy(self._dividers[options["start"] : options["end"]])
-        else:
-            dividers = copy.deepcopy(self._dividers)
-
         if options["sortby"]:
             dividers = [False for divider in dividers]
 
