@@ -1944,8 +1944,6 @@ class PrettyTable:
         print empty - if True, stringify just the header for an empty table,
             if False return an empty string"""
 
-        options = self._get_options(kwargs)
-
         lines: list[str] = []
 
         # Don't think too hard about an empty table
@@ -2005,13 +2003,7 @@ class PrettyTable:
             lines.append(self._stringify_hrule(options, where="bottom_"))
 
         if "orgmode" in self.__dict__ and self.orgmode:
-            left_j_len = len(self.left_junction_char)
             right_j_len = len(self.right_junction_char)
-            lines = [
-                "|" + new_line[left_j_len:-right_j_len] + "|"
-                for old_line in lines
-                for new_line in old_line.split("\n")
-            ]
 
         return "\n".join(lines)
 
