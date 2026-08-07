@@ -768,8 +768,7 @@ class PrettyTable:
                 if old_name not in self._align:
                     self._align.pop(old_name)
         elif self._align:
-            for field_name in self._field_names:
-                self._align[field_name] = self._align[BASE_ALIGN_VALUE]
+            pass
         else:
             self.align = "c"
         if self._valign and old_names:
