@@ -2029,24 +2029,6 @@ class PrettyTable:
         if not self._field_names:
             bits.append(options[where + "right_junction_char"])  # type: ignore[literal-required]
             return "".join(bits)
-        for field, width in zip(self._field_names, self._widths):
-            if options["fields"] and field not in options["fields"]:
-                continue
-
-            line = (width + lpad + rpad) * options["horizontal_char"]
-
-            # If necessary, add column alignment characters (e.g. ":" for Markdown)
-            if self._horizontal_align_char:
-                if self._align[field] in ("l", "c"):
-                    line = " " + self._horizontal_align_char + line[2:]
-                if self._align[field] in ("c", "r"):
-                    line = line[:-2] + self._horizontal_align_char + " "
-
-            bits.append(line)
-            if options["vrules"] == VRuleStyle.ALL:
-                bits.append(options[where + "junction_char"])  # type: ignore[literal-required]
-            else:
-                bits.append(options["horizontal_char"])
         if options["vrules"] in (VRuleStyle.ALL, VRuleStyle.FRAME):
             bits.pop()
             bits.append(options[where + "right_junction_char"])  # type: ignore[literal-required]
