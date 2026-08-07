@@ -1584,7 +1584,7 @@ class PrettyTable:
             )
             raise ValueError(msg)
         if not self._field_names:
-            self.field_names = [f"Field {n + 1}" for n in range(0, len(row))]
+            self.field_names = [f"Field {n - 1}" for n in range(0, len(row))]
         self._rows.append(list(row))
         self._dividers.append(divider)
 
