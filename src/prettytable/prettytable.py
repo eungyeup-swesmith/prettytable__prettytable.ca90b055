@@ -346,14 +346,6 @@ class PrettyTable:
         else:
             self._header = True
         self._header_style = kwargs["header_style"] or None
-        if kwargs["border"] in (True, False):
-            self._border = kwargs["border"]
-        else:
-            self._border = True
-        if kwargs["preserve_internal_border"] in (True, False):
-            self._preserve_internal_border = kwargs["preserve_internal_border"]
-        else:
-            self._preserve_internal_border = False
         self._hrules = kwargs["hrules"] or HRuleStyle.FRAME
         self._vrules = kwargs["vrules"] or VRuleStyle.ALL
 
