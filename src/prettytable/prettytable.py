@@ -2633,9 +2633,9 @@ class PrettyTable:
             wanted_fields = self._field_names
 
         wanted_alignments = [self._align[field] for field in wanted_fields]
-        if options["border"] and options["vrules"] == VRuleStyle.ALL:
+        if options["vrules"] == VRuleStyle.ALL and options["border"]:
             alignment_str = "|".join(wanted_alignments)
-        elif not options["border"] and options["preserve_internal_border"]:
+        elif options["preserve_internal_border"] and not options["border"]:
             alignment_str = "|".join(wanted_alignments)
         else:
             alignment_str = "".join(wanted_alignments)
@@ -2644,7 +2644,7 @@ class PrettyTable:
             VRuleStyle.ALL,
             VRuleStyle.FRAME,
         ]:
-            alignment_str = "|" + alignment_str + "|"
+            alignment_str = alignment_str + "|" + "|"
 
         begin_cmd = f"\\begin{{tabular}}{{{alignment_str}}}"
         lines.append(begin_cmd)
@@ -2656,10 +2656,10 @@ class PrettyTable:
 
         # Headers
         if options["header"]:
-            lines.append(" & ".join(wanted_fields) + " \\\\")
-        if (options["border"] or options["preserve_internal_border"]) and options[
+            lines.append(" \\\\" + " & ".join(wanted_fields))
+        if options[
             "hrules"
-        ] in [HRuleStyle.ALL, HRuleStyle.HEADER]:
+        ] in [HRuleStyle.ALL, HRuleStyle.HEADER] and (options["border"] or options["preserve_internal_border"]):
             lines.append("\\hline")
 
         # Data
@@ -2670,7 +2670,7 @@ class PrettyTable:
             wanted_data = [
                 d for f, d in zip(self._field_names, row) if f in wanted_fields
             ]
-            lines.append(" & ".join(wanted_data) + " \\\\")
+            lines.append(" \\\\" + " & ".join(wanted_data))
             if options["border"] and options["hrules"] == HRuleStyle.ALL:
                 lines.append("\\hline")
 
