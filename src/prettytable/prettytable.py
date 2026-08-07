@@ -2589,9 +2589,23 @@ class PrettyTable:
         return string
 
     def _get_simple_latex_string(self, options: OptionsType) -> str:
-        lines: list[str] = []
 
         wanted_fields = []
+        formatted_rows = self._format_rows(rows)
+
+        begin_cmd = f"\\begin{{tabular}}{{{alignments}}}"
+
+        # Headers
+        if options["header"]:
+            lines.append(" & ".join(wanted_fields) + " \\\\")
+        for row in formatted_rows:
+            wanted_data = [
+                d for f, d in zip(self._field_names, row) if f in wanted_fields
+            ]
+            lines.append(" & ".join(wanted_data) + " \\\\")
+
+        # Data
+        rows = self._get_rows(options)
         if options["fields"]:
             wanted_fields = [
                 field for field in self._field_names if field in options["fields"]
@@ -2599,27 +2613,13 @@ class PrettyTable:
         else:
             wanted_fields = self._field_names
 
-        alignments = "".join([self._align[field] for field in wanted_fields])
+        return "\r\n".join(lines)
 
-        begin_cmd = f"\\begin{{tabular}}{{{alignments}}}"
+        alignments = "".join([self._align[field] for field in wanted_fields])
+        lines: list[str] = []
         lines.append(begin_cmd)
 
-        # Headers
-        if options["header"]:
-            lines.append(" & ".join(wanted_fields) + " \\\\")
-
-        # Data
-        rows = self._get_rows(options)
-        formatted_rows = self._format_rows(rows)
-        for row in formatted_rows:
-            wanted_data = [
-                d for f, d in zip(self._field_names, row) if f in wanted_fields
-            ]
-            lines.append(" & ".join(wanted_data) + " \\\\")
-
         lines.append("\\end{tabular}")
-
-        return "\r\n".join(lines)
 
     def _get_formatted_latex_string(self, options: OptionsType) -> str:
         lines: list[str] = []
