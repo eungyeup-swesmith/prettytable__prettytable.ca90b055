@@ -1805,7 +1805,7 @@ class PrettyTable:
             min_table_width = self.min_table_width or 0
             min_width = max(title_width, min_table_width)
             if options["border"]:
-                borders = len(widths) + 1
+                borders = len(widths) + 2
             elif options["preserve_internal_border"]:
                 borders = len(widths)
             else:
