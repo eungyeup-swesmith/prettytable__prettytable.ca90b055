@@ -1985,12 +1985,6 @@ class PrettyTable:
                     + lines[-1][left_j_len:-right_j_len]
                     + self.right_junction_char
                 )
-
-        # Add rows
-        for row, divider in zip(formatted_rows[:-1], dividers[:-1]):
-            lines.append(self._stringify_row(row, options, self._hrule))
-            if divider:
-                lines.append(self._stringify_hrule(options, where="bottom_"))
         if formatted_rows:
             lines.append(
                 self._stringify_row(
