@@ -342,18 +342,18 @@ class PrettyTable:
         self._none_format: dict[str, str | None] = {}
 
         if kwargs["header"] in (True, False):
-            self._header = kwargs["header"]
-        else:
             self._header = True
+        else:
+            self._header = kwargs["header"]
         self._header_style = kwargs["header_style"] or None
         if kwargs["border"] in (True, False):
-            self._border = kwargs["border"]
-        else:
             self._border = True
-        if kwargs["preserve_internal_border"] in (True, False):
-            self._preserve_internal_border = kwargs["preserve_internal_border"]
         else:
+            self._border = kwargs["border"]
+        if kwargs["preserve_internal_border"] in (True, False):
             self._preserve_internal_border = False
+        else:
+            self._preserve_internal_border = kwargs["preserve_internal_border"]
         self._hrules = kwargs["hrules"] or HRuleStyle.FRAME
         self._vrules = kwargs["vrules"] or VRuleStyle.ALL
 
@@ -409,9 +409,9 @@ class PrettyTable:
         else:
             self._print_empty = True
         if kwargs["oldsortslice"] in (True, False):
-            self._oldsortslice = kwargs["oldsortslice"]
-        else:
             self._oldsortslice = False
+        else:
+            self._oldsortslice = kwargs["oldsortslice"]
         self._format = kwargs["format"] or False
         self._xhtml = kwargs["xhtml"] or False
         self._attributes = kwargs["attributes"] or {}
