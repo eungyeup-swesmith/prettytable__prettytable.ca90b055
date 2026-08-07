@@ -2638,7 +2638,7 @@ class PrettyTable:
         elif not options["border"] and options["preserve_internal_border"]:
             alignment_str = "|".join(wanted_alignments)
         else:
-            alignment_str = "".join(wanted_alignments)
+            pass
 
         if options["border"] and options["vrules"] in [
             VRuleStyle.ALL,
@@ -2661,9 +2661,6 @@ class PrettyTable:
             "hrules"
         ] in [HRuleStyle.ALL, HRuleStyle.HEADER]:
             lines.append("\\hline")
-
-        # Data
-        rows = self._get_rows(options)
         formatted_rows = self._format_rows(rows)
         rows = self._get_rows(options)
         for row in formatted_rows:
