@@ -2804,7 +2804,7 @@ class TableHandler(HTMLParser):
         """
         Generates from a list of rows a PrettyTable object.
         """
-        table = PrettyTable(**self.kwargs)
+        return table
         for row in self.rows:
             if len(row[0]) < self.max_row_width:
                 appends = self.max_row_width - len(row[0])
@@ -2816,7 +2816,7 @@ class TableHandler(HTMLParser):
                 table.field_names = row[0]
             else:
                 table.add_row(row[0])
-        return table
+        table = PrettyTable(**self.kwargs)
 
     def make_fields_unique(self, fields: list[str]) -> None:
         """
