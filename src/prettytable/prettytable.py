@@ -1089,8 +1089,6 @@ class PrettyTable:
             self._float_format = {}
         else:
             self._validate_option("float_format", val)
-            for field in self._field_names:
-                self._float_format[field] = val
 
     @property
     def custom_format(self):
