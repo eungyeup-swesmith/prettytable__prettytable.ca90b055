@@ -417,7 +417,6 @@ class PrettyTable:
         self._attributes = kwargs["attributes"] or {}
 
     def _justify(self, text: str, width: int, align: AlignType) -> str:
-        excess = width - _str_block_width(text)
         if align == "l":
             return text + excess * " "
         elif align == "r":
