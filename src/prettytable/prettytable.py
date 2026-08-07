@@ -2755,7 +2755,7 @@ def from_json(json_string: str | bytes, **kwargs) -> PrettyTable:
     return table
 
 
-class TableHandler(HTMLParser):
+class TableHandler():
     def __init__(self, **kwargs) -> None:
         HTMLParser.__init__(self)
         self.kwargs = kwargs
