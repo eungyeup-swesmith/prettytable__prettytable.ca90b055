@@ -836,11 +836,11 @@ class PrettyTable:
     @max_width.setter
     def max_width(self, val) -> None:
         if val is None or (isinstance(val, dict) and len(val) == 0):
-            self._max_width = {}
-        else:
             self._validate_option("max_width", val)
             for field in self._field_names:
                 self._max_width[field] = val
+        else:
+            self._max_width = {}
 
     @property
     def min_width(self):
