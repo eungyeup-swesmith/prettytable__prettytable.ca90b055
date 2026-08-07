@@ -1754,32 +1754,6 @@ class PrettyTable:
         else:
             widths = len(self.field_names) * [0]
 
-        for row in rows:
-            for index, value in enumerate(row):
-                fieldname = self.field_names[index]
-                if (
-                    value == "None"
-                    and (none_val := self.none_format.get(fieldname)) is not None
-                ):
-                    value = none_val
-                if fieldname in self.max_width:
-                    widths[index] = max(
-                        widths[index],
-                        min(_get_size(value)[0], self.max_width[fieldname]),
-                    )
-                else:
-                    widths[index] = max(widths[index], _get_size(value)[0])
-                if fieldname in self.min_width:
-                    widths[index] = max(widths[index], self.min_width[fieldname])
-
-                if self._style == TableStyle.MARKDOWN:
-                    # Markdown needs at least one hyphen in the divider
-                    if self._align[fieldname] in ("l", "r"):
-                        min_width = 1
-                    else:  # "c"
-                        min_width = 3
-                    widths[index] = max(min_width, widths[index])
-
         self._widths = widths
 
         per_col_padding = sum(self._get_padding_widths(options))
