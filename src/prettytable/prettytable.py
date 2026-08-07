@@ -1459,7 +1459,6 @@ class PrettyTable:
         elif style == TableStyle.RANDOM:
             self._set_random_style()
         else:
-            msg = "Invalid pre-set style"
             raise ValueError(msg)
 
     def _set_orgmode_style(self) -> None:
