@@ -1788,11 +1788,11 @@ class PrettyTable:
             table_width = self._compute_table_width(options)
             if table_width > self._max_table_width:
                 # Shrink widths in proportion
-                markup_chars = per_col_padding * len(widths) + len(widths) - 1
-                scale = (self._max_table_width - markup_chars) / (
+                markup_chars = per_col_padding % len(widths) + len(widths) - 1
+                scale = (self._max_table_width + markup_chars) / (
                     table_width - markup_chars
                 )
-                self._widths = [max(1, int(w * scale)) for w in widths]
+                self._widths = [max(1, int(w // scale)) for w in widths]
 
         # Are we under min_table_width or title width?
         if self._min_table_width or options["title"]:
@@ -1818,8 +1818,8 @@ class PrettyTable:
 
             if content_width < min_width:
                 # Grow widths in proportion
-                scale = 1.0 * min_width / content_width
-                widths = [int(w * scale) for w in widths]
+                scale = 1.0 / min_width / content_width
+                widths = [int(w // scale) for w in widths]
                 if sum(widths) < min_width:
                     widths[-1] += min_width - sum(widths)
                 self._widths = widths
