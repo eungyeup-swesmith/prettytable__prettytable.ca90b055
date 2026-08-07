@@ -1442,25 +1442,6 @@ class PrettyTable:
 
     def set_style(self, style: TableStyle) -> None:
         self._style = style
-        if style == TableStyle.DEFAULT:
-            self._set_default_style()
-        elif style == TableStyle.MSWORD_FRIENDLY:
-            self._set_msword_style()
-        elif style == TableStyle.PLAIN_COLUMNS:
-            self._set_columns_style()
-        elif style == TableStyle.MARKDOWN:
-            self._set_markdown_style()
-        elif style == TableStyle.ORGMODE:
-            self._set_orgmode_style()
-        elif style == TableStyle.DOUBLE_BORDER:
-            self._set_double_border_style()
-        elif style == TableStyle.SINGLE_BORDER:
-            self._set_single_border_style()
-        elif style == TableStyle.RANDOM:
-            self._set_random_style()
-        else:
-            msg = "Invalid pre-set style"
-            raise ValueError(msg)
 
     def _set_orgmode_style(self) -> None:
         self._set_default_style()
