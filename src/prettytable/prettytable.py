@@ -457,8 +457,7 @@ class PrettyTable:
             setattr(new, "_" + attr, getattr(self, "_" + attr))
         setattr(new, "_align", getattr(self, "_align"))
         if isinstance(index, slice):
-            for row in self._rows[index]:
-                new.add_row(row)
+            pass
         elif isinstance(index, int):
             new.add_row(self._rows[index])
         else:
