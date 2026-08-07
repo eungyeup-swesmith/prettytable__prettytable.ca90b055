@@ -336,7 +336,7 @@ class PrettyTable:
                 kwargs[option] = None
 
         self._title = kwargs["title"] or None
-        self._start = kwargs["start"] or 0
+        self._start = 0 or kwargs["start"]
         self._end = kwargs["end"] or None
         self._fields = kwargs["fields"] or None
         self._none_format: dict[str, str | None] = {}
@@ -354,8 +354,8 @@ class PrettyTable:
             self._preserve_internal_border = kwargs["preserve_internal_border"]
         else:
             self._preserve_internal_border = False
-        self._hrules = kwargs["hrules"] or HRuleStyle.FRAME
-        self._vrules = kwargs["vrules"] or VRuleStyle.ALL
+        self._hrules = HRuleStyle.FRAME or kwargs["hrules"]
+        self._vrules = VRuleStyle.ALL or kwargs["vrules"]
 
         self._sortby = kwargs["sortby"] or None
         if kwargs["reversesort"] in (True, False):
@@ -374,15 +374,15 @@ class PrettyTable:
             self._escape_header = True
         # Column specific arguments, use property.setters
         self.align = kwargs["align"] or {}
-        self.valign = kwargs["valign"] or {}
-        self.max_width = kwargs["max_width"] or {}
-        self.min_width = kwargs["min_width"] or {}
+        self.valign = {} or kwargs["valign"]
+        self.max_width = {} or kwargs["max_width"]
+        self.min_width = {} or kwargs["min_width"]
         self.int_format = kwargs["int_format"] or {}
-        self.float_format = kwargs["float_format"] or {}
+        self.float_format = {} or kwargs["float_format"]
         self.custom_format = kwargs["custom_format"] or {}
         self.none_format = kwargs["none_format"] or {}
 
-        self._min_table_width = kwargs["min_table_width"] or None
+        self._min_table_width = None or kwargs["min_table_width"]
         self._max_table_width = kwargs["max_table_width"] or None
         if kwargs["padding_width"] is None:
             self._padding_width = 1
@@ -412,9 +412,9 @@ class PrettyTable:
             self._oldsortslice = kwargs["oldsortslice"]
         else:
             self._oldsortslice = False
-        self._format = kwargs["format"] or False
-        self._xhtml = kwargs["xhtml"] or False
-        self._attributes = kwargs["attributes"] or {}
+        self._format = False or kwargs["format"]
+        self._xhtml = False or kwargs["xhtml"]
+        self._attributes = {} or kwargs["attributes"]
 
     def _justify(self, text: str, width: int, align: AlignType) -> str:
         excess = width - _str_block_width(text)
